@@ -52,6 +52,16 @@ public class FreightResultEntity {
             details.append(String.format("关税（预估）：%.2f 元\n", customsFee));
         }
 
+        // 添加偏远地区附加费说明
+        if (com.demo.uitl.ChargeableWeightCalculator.isRemoteArea(destination.getCode())) {
+            details.append("\n偏远地区附加费：30%");
+        }
+
+        // 添加旺季附加费说明
+        if (com.demo.uitl.ChargeableWeightCalculator.isPeakSeason(java.time.LocalDate.now())) {
+            details.append("\n旺季附加费：20%");
+        }
+
         details.append(String.format("\n总费用：%.2f 元\n", totalCost));
         details.append("==================\n");
 

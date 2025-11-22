@@ -1,8 +1,8 @@
 package com.demo.model;
 
 public class DestinationEntity {
-    private String code;                // 国家代码（如US, UK, DE）
-    private String name;                // 国家名称
+    private String code;                // 国家/地区代码（如US, UK, DE 或 CN-XJ）
+    private String name;                // 国家/地区名称
     private String region;              // 区域（欧洲、北美等）
     private int deliveryDays;           // 配送时效（天）
     private boolean customsRequired;    // 是否需要清关
